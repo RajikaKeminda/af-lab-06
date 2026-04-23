@@ -1,0 +1,17 @@
+<nav class="navbar">
+  <div class="nav-brand">
+    <a href="/">&#9733; SocialHub</a>
+  </div>
+  <div class="nav-links">
+    <% if (typeof user !== 'undefined' && user) { %>
+      <span class="nav-user">@<%= user.username %></span>
+      <a href="/posts/new" class="btn btn-primary btn-sm">+ New Post</a>
+      <form action="/logout" method="POST" style="display:inline;">
+        <button type="submit" class="btn btn-outline btn-sm">Logout</button>
+      </form>
+    <% } else { %>
+      <a href="/login" class="btn btn-outline btn-sm">Login</a>
+      <a href="/register" class="btn btn-primary btn-sm">Sign Up</a>
+    <% } %>
+  </div>
+</nav>

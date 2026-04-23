@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SocialHub – <%= post.title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <main class="container narrow">
+    <a href="/" class="back-link">&larr; Back to Feed</a>
+
+    <article class="post-detail">
+      <% if (post.image) { %>
+        <div class="post-detail-image">
+          <img src="<%= post.image %>" alt="<%= post.title %>" />
+        </div>
+      <% } %>
+
+      <div class="post-detail-body">
+        <h1 class="post-detail-title"><%= post.title %></h1>
+
+        <div class="post-detail-meta">
+          <span>&#128100; @<%= post.author %></span>
+          <span>&#128336; <%= new Date(post.createdAt).toLocaleString() %></span>
+          <% if (post.updatedAt !== post.createdAt) { %>
+            <span class="edited-badge">edited</span>
+          <% } %>
+        </div>
+
+        <div class="post-detail-content">
+          <p><%= post.content %></p>
+        </div>
+
+        <div class="post-detail-actions">
+          <form action="/posts/<%= post.id %>/like" method="POST" style="display:inline;">
+            <button type="submit" class="btn-like <%= post.likes.includes(user.id) ? 'liked' : '' %>">
+              &#10084; <%= post.likes.length %> <%= post.likes.length === 1 ? 'Like' : 'Likes' %>
+            </button>
+          </form>
+
+          <% if (post.authorId === user.id) { %>
+            <div class="author-actions">
+              <a href="/posts/<%= post.id %>/edit" class="btn btn-outline btn-sm">&#9998; Edit</a>
+              <form action="/posts/<%= post.id %>/delete" method="POST" style="display:inline;"
+                    onsubmit="return confirm('Are you sure you want to delete this post?')">
+                <button type="submit" class="btn btn-danger btn-sm">&#128465; Delete</button>
+              </form>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

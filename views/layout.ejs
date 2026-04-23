@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SocialHub – <%= typeof title !== 'undefined' ? title : 'Social Media Platform' %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="/">&#9733; SocialHub</a>
+    </div>
+    <div class="nav-links">
+      <% if (typeof user !== 'undefined' && user) { %>
+        <span class="nav-user">@<%= user.username %></span>
+        <a href="/posts/new" class="btn btn-primary btn-sm">+ New Post</a>
+        <form action="/logout" method="POST" style="display:inline;">
+          <button type="submit" class="btn btn-outline btn-sm">Logout</button>
+        </form>
+      <% } else { %>
+        <a href="/login" class="btn btn-outline btn-sm">Login</a>
+        <a href="/register" class="btn btn-primary btn-sm">Sign Up</a>
+      <% } %>
+    </div>
+  </nav>
+
+  <main class="container">
+    <%- body %>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 SocialHub · Built with Express.js</p>
+  </footer>
+</body>
+</html>

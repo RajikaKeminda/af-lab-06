@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SocialHub – Feed</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <main class="container">
+    <div class="feed-header">
+      <h1 class="page-title">Your Feed</h1>
+      <a href="/posts/new" class="btn btn-primary">+ New Post</a>
+    </div>
+
+    <% if (posts.length === 0) { %>
+      <div class="empty-state">
+        <div class="empty-icon">&#128247;</div>
+        <h2>No posts yet</h2>
+        <p>Be the first to share something!</p>
+        <a href="/posts/new" class="btn btn-primary">Create Post</a>
+      </div>
+    <% } else { %>
+      <div class="posts-grid">
+        <% posts.forEach(post => { %>
+          <article class="post-card">
+            <% if (post.image) { %>
+              <div class="post-image">
+                <img src="<%= post.image %>" alt="<%= post.title %>" />
+              </div>
+            <% } %>
+            <div class="post-body">
+              <h2 class="post-title">
+                <a href="/posts/<%= post.id %>"><%= post.title %></a>
+              </h2>
+              <p class="post-excerpt"><%= post.content.length > 150 ? post.content.substring(0, 150) + '…' : post.content %></p>
+              <div class="post-meta">
+                <span class="post-author">&#128100; @<%= post.author %></span>
+                <span class="post-date">&#128336; <%= new Date(post.createdAt).toLocaleDateString() %></span>
+              </div>
+              <div class="post-actions">
+                <form action="/posts/<%= post.id %>/like" method="POST" style="display:inline;">
+                  <button type="submit" class="btn-like <%= post.likes.includes(user.id) ? 'liked' : '' %>">
+                    &#10084; <%= post.likes.length %>
+                  </button>
+                </form>
+                <a href="/posts/<%= post.id %>" class="btn btn-ghost btn-sm">Read More</a>
+                <% if (post.authorId === user.id) { %>
+                  <a href="/posts/<%= post.id %>/edit" class="btn btn-outline btn-sm">Edit</a>
+                  <form action="/posts/<%= post.id %>/delete" method="POST" style="display:inline;"
+                        onsubmit="return confirm('Delete this post?')">
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                  </form>
+                <% } %>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+
+      <!-- Pagination -->
+      <% if (totalPages > 1) { %>
+        <div class="pagination">
+          <% if (currentPage > 1) { %>
+            <a href="/?page=<%= currentPage - 1 %>" class="btn btn-outline btn-sm">&laquo; Prev</a>
+          <% } %>
+          <% for (let i = 1; i <= totalPages; i++) { %>
+            <a href="/?page=<%= i %>" class="btn <%= i === currentPage ? 'btn-primary' : 'btn-outline' %> btn-sm"><%= i %></a>
+          <% } %>
+          <% if (currentPage < totalPages) { %>
+            <a href="/?page=<%= currentPage + 1 %>" class="btn btn-outline btn-sm">Next &raquo;</a>
+          <% } %>
+        </div>
+        <p class="pagination-info">Page <%= currentPage %> of <%= totalPages %> &nbsp;&middot;&nbsp; <%= total %> posts</p>
+      <% } %>
+    <% } %>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

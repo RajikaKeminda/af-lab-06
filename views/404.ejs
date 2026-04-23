@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SocialHub – Page Not Found</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <% if (typeof user !== 'undefined' && user) { %>
+    <%- include('partials/navbar') %>
+  <% } %>
+
+  <main class="container">
+    <div class="empty-state">
+      <div class="empty-icon">&#128683;</div>
+      <h2>404 – Page Not Found</h2>
+      <p>The page you're looking for doesn't exist.</p>
+      <a href="/" class="btn btn-primary">Go Home</a>
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SocialHub – <%= post ? 'Edit Post' : 'New Post' %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <main class="container narrow">
+    <h1 class="page-title"><%= post ? '&#9998; Edit Post' : '&#43; Create Post' %></h1>
+
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <form
+      action="<%= post ? '/posts/' + post.id + '/update' : '/posts' %>"
+      method="POST"
+      enctype="multipart/form-data"
+      class="post-form"
+    >
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          placeholder="Give your post a title"
+          value="<%= post ? post.title : '' %>"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="content">Content</label>
+        <textarea
+          id="content"
+          name="content"
+          rows="8"
+          placeholder="What's on your mind?"
+          required
+        ><%= post ? post.content : '' %></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="image">Image <span class="optional">(optional, max 5 MB)</span></label>
+        <% if (post && post.image) { %>
+          <div class="current-image">
+            <img src="<%= post.image %>" alt="Current image" />
+            <p class="hint">Upload a new image to replace the current one.</p>
+          </div>
+        <% } %>
+        <input type="file" id="image" name="image" accept="image/*" />
+      </div>
+
+      <div class="form-actions">
+        <a href="<%= post ? '/posts/' + post.id : '/' %>" class="btn btn-outline">Cancel</a>
+        <button type="submit" class="btn btn-primary">
+          <%= post ? 'Save Changes' : 'Publish Post' %>
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>
